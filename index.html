@@ -388,32 +388,20 @@
   }
 
   /* ==== embedded music mini-player (Spotify iFrame API) ==== */
+  /* kept under 5% of the page: Spotify's compact 80px embed, scaled down */
   .player{
-    position:absolute; right:14px; bottom:44px; z-index:8;
-    width:292px; padding:6px; border-radius:16px;
-    background:rgba(20,20,20,.92); border:1px solid rgba(255,255,255,.1);
-    box-shadow:0 12px 40px rgba(0,0,0,.6);
+    position:absolute; right:10px; bottom:34px; z-index:8;
+    padding:4px; border-radius:12px;
+    background:rgba(20,20,20,.92); box-shadow:0 8px 24px rgba(0,0,0,.5);
     opacity:0; transform:translateY(14px) scale(.96); pointer-events:none;
-    transition:opacity .35s ease, transform .35s ease, width .3s ease;
+    transition:opacity .35s ease, transform .35s ease;
   }
   .player.show{ opacity:1; transform:none; pointer-events:auto; }
-  .player .bar{
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    padding:2px 4px 6px; font-family:var(--mono); font-size:10px;
-    letter-spacing:.08em; text-transform:uppercase; color:rgba(245,242,234,.7);
-  }
-  .player .bar .eq{ color:var(--green-bright); }
-  .player .bar button{
-    background:none; border:none; color:var(--cream); cursor:pointer;
-    font-size:14px; line-height:1; padding:2px 4px; opacity:.75;
-  }
-  .player .bar button:hover{ opacity:1; }
-  .player .frame{ width:100%; height:152px; border-radius:12px; overflow:hidden; transition:height .3s ease; }
-  .player .frame iframe{ width:100%; height:100%; display:block; border:0; }
-  .player.mini .frame{ height:80px; }
-  @media (min-width:1000px){
-    /* plenty of room on desktop: park the player in the backdrop beside the card */
-    .player{ position:fixed; right:28px; bottom:28px; }
+  .player .frame{ width:162px; height:52px; border-radius:8px; overflow:hidden; }
+  .player .frame iframe{ width:250px; height:80px; display:block; border:0; transform:scale(.65); transform-origin:0 0; }
+  @media (min-width:860px){
+    /* room beside the card: sit in the corner of the page itself */
+    .player{ position:fixed; right:14px; bottom:14px; }
   }
 
   .foot{ position:absolute; bottom:16px; left:26px; z-index:4;
@@ -671,12 +659,11 @@
 
   <a class="pairing floatcta" id="pairing" href="https://open.spotify.com/track/3U5JVgI2x4rDyHGObzJfNf" target="_blank" rel="noopener noreferrer">🎧 Recommended pairing <span class="arrow">→</span></a>
   <div class="player" id="player" aria-label="Music player">
-    <div class="bar"><span><span class="eq">♪</span> <span class="lbl">Now playing</span></span><button id="playerMin" title="Shrink / expand">▾</button></div>
     <div class="frame"><div id="spotifyPlayer"></div></div>
   </div>
   <button class="replay floatcta" id="replay">↺ Play again</button>
   <div class="tap"><div class="z" id="zprev"></div><div class="z" id="znext"></div></div>
-  <div class="foot">Competencies Portfolio · BID III → IV</div>
+  <div class="foot">Competencies Portfolio · Team Lead</div>
 </div>
 
 <script>
@@ -739,7 +726,7 @@
   // build the player up front so playback can start within the tap that asked for it
   window.onSpotifyIframeApiReady=API=>{
     API.createController(document.getElementById('spotifyPlayer'),
-      {uri:TRACK_URI, width:'100%', height:152}, ctl=>{
+      {uri:TRACK_URI, width:250, height:80}, ctl=>{
         music.ctl=ctl;
         ctl.addListener('ready',()=>{
           if(music.ready) return;
@@ -764,11 +751,6 @@
     pairingBtn.classList.remove('show');
     playerEl.classList.add('show');
     if(music.ready) music.ctl.play();   // otherwise the ready listener starts it
-  });
-  document.getElementById('playerMin').addEventListener('click',e=>{
-    e.stopPropagation();
-    const mini=playerEl.classList.toggle('mini');
-    e.currentTarget.textContent=mini?'▴':'▾';
   });
   const replayBtn=document.getElementById('replay');
 
