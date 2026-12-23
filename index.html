@@ -540,7 +540,7 @@
   const pairingBtn=document.getElementById('pairing');
 
   /* ---- embedded music: the pairing button plays the track in-page instead of opening YouTube.
-     The href stays as a fallback if the YouTube API can't load. ---- */
+     The href stays as a fallback if the video refuses to play embedded. ---- */
   const VIDEO_ID='b7k0a5hYnSI';
   const playerEl=document.getElementById('player');
   const music={yt:null, ready:false, apiReady:false, wanted:false, started:false};
@@ -549,17 +549,16 @@
   const api=document.createElement('script'); api.src='https://www.youtube.com/iframe_api';
   document.head.appendChild(api);
 
-  function openOnYouTube(){
-    playerEl.classList.remove('show');
-    window.open(pairingBtn.href,'_blank','noopener');
-  }
   function createPlayer(){
     music.yt=new YT.Player('ytPlayer',{
       videoId:VIDEO_ID,
       playerVars:{autoplay:1, playsinline:1, rel:0, loop:1, playlist:VIDEO_ID},
       events:{
         onReady:e=>{ music.ready=true; if(!paused) e.target.playVideo(); },
-        onError:openOnYouTube   // e.g. embedding disabled for this video
+        onError:()=>{   // e.g. embedding disabled for this video
+          playerEl.classList.remove('show');
+          window.open(pairingBtn.href,'_blank','noopener');
+        }
       }
     });
   }
@@ -570,9 +569,8 @@
     playerEl.classList.add('show');
     if(music.ready){ music.yt.playVideo(); return; }
     if(music.yt) return;
-    music.wanted=true;
+    music.wanted=true;   // if the API is still loading, onYouTubeIframeAPIReady builds the player
     if(music.apiReady) createPlayer();
-    else setTimeout(()=>{ if(!music.apiReady) openOnYouTube(); },4000);
   });
   document.getElementById('playerMin').addEventListener('click',e=>{
     e.stopPropagation();
