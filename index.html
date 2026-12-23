@@ -178,6 +178,115 @@
   @keyframes slideRight{ from{opacity:0;transform:translateX(-22px);} to{opacity:1;transform:translateX(0);} }
   .rank{ font-family:var(--display); font-weight:800; font-size:19px; color:var(--green-bright); min-width:22px; }
 
+  .slide.active .item:nth-child(6){animation-delay:.75s}
+  .list.tight{ gap:7px; margin-top:20px; }
+  .list.tight .item{ padding:10px 13px; font-size:13px; line-height:1.35; }
+  .item .when{ font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--green-bright);
+               min-width:34px; text-transform:uppercase; }
+  .item small{ display:block; font-weight:400; font-size:11.5px; color:rgba(245,242,234,.6); margin-top:2px; }
+
+  /* monthly bars */
+  .mbars svg{ width:100%; height:150px; overflow:visible; margin-top:18px; }
+  .mb{ fill:rgba(245,242,234,.28); transform-box:fill-box; transform-origin:bottom; transform:scaleY(0); }
+  .mb.peak{ fill:var(--sun); filter:drop-shadow(0 0 10px rgba(255,214,102,.5)); }
+  .slide.active .mb{ animation:growUp .8s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes growUp{ to{ transform:scaleY(1); } }
+  .mlab{ font-family:var(--mono); font-size:8.5px; fill:rgba(245,242,234,.55); text-anchor:middle; }
+
+  /* every service line */
+  .bars.all{ gap:5px; margin-top:18px; }
+  .bars.all .barrow{ grid-template-columns:86px 1fr 30px; gap:8px; }
+  .bars.all .lbl{ font-size:9.5px; }
+  .bars.all .track{ height:9px; }
+  .bars.all .val{ font-size:10.5px; }
+  .bars.all .barrow:nth-child(n+6) .fillbar{ background:linear-gradient(90deg,var(--green),var(--sky)); }
+  .bars.all .barrow:nth-child(n+10) .fillbar{ background:linear-gradient(90deg,var(--lilac),var(--coral)); }
+  .list.lead .item{ padding:8px 12px; }
+  .leadlbl{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+            color:rgba(245,242,234,.6); margin-top:14px; }
+  .chips.lead{ margin-top:8px; }
+  .list.tight .item small{ display:block; }
+  .slide.active .item:nth-child(7){animation-delay:.85s}
+
+  /* handed the keys: product cloud */
+  .list.keys .item{ padding:9px 13px; }
+  .chips.prod{ gap:6px; margin-top:14px; }
+  .chips.prod .chip{ font-size:11px; padding:6px 10px; }
+  .slide.active .chips.prod .chip:nth-child(n+5){ animation-delay:.62s; }
+  .slide.active .chips.prod .chip:nth-child(n+7){ animation-delay:.72s; }
+  .slide.active .chips.prod .chip:nth-child(n+9){ animation-delay:.82s; }
+  .slide.active .chips.prod .chip:nth-child(n+11){ animation-delay:.92s; }
+
+  /* in the room: person + products */
+  .usergrid{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:18px; }
+  .ucard{ padding:9px 11px; border-radius:12px; background:rgba(245,242,234,.07);
+          border:1px solid rgba(245,242,234,.12); backdrop-filter:blur(10px); opacity:0; }
+  .slide.active .ucard{ animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both; }
+  .ucard .un{ font-family:var(--display); font-weight:800; font-size:15px; line-height:1.1; }
+  .ucard .un span{ font-family:var(--mono); font-weight:400; font-size:9px; letter-spacing:.08em;
+                   color:var(--sun); text-transform:uppercase; margin-left:4px; }
+  .ucard .up{ font-family:var(--mono); font-size:9.5px; line-height:1.35; color:var(--green-bright); margin-top:3px; }
+
+  /* migration list */
+  .list.mig{ margin-top:16px; gap:6px; }
+  .list.mig .item{ padding:8px 12px; font-size:12.5px; }
+
+  /* thanks word cloud + mini quotes */
+  .wcloud{ position:absolute; inset:0; z-index:-2; pointer-events:none; display:flex; flex-wrap:wrap;
+           align-content:center; justify-content:center; gap:4px 14px; padding:10px; overflow:hidden; }
+  .wcloud span{ font-family:var(--display); font-weight:800; line-height:1.05; color:var(--cream); opacity:0; }
+  .wcloud span:nth-child(3n){ color:var(--green-bright); }
+  .wcloud span:nth-child(4n+1){ color:var(--lilac); }
+  .wcloud span:nth-child(5n+2){ color:var(--sun); }
+  .wcloud span:nth-child(odd){ transform:rotate(-4deg); }
+  .slide.active .wcloud span{ animation:cloudIn 1.2s ease both; }
+  .slide.active .wcloud span:nth-child(odd){ animation-delay:.3s; }
+  .slide.active .wcloud span:nth-child(3n){ animation-delay:.6s; }
+  @keyframes cloudIn{ from{opacity:0;} to{opacity:.13;} }
+  .slide .quote{ margin-top:16px; min-height:0; padding:14px 16px; }
+  .slide .quote .q{ font-size:17px; }
+  .minis{ display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+  .mq{ padding:9px 13px; border-radius:12px; background:rgba(245,242,234,.07); border:1px solid rgba(245,242,234,.12);
+       backdrop-filter:blur(10px); opacity:0; }
+  .slide.active .mq{ animation:slideRight .5s cubic-bezier(.16,1,.3,1) both; }
+  .slide.active .mq:nth-child(1){ animation-delay:.5s; }
+  .slide.active .mq:nth-child(2){ animation-delay:.65s; }
+  .slide.active .mq:nth-child(3){ animation-delay:.8s; }
+  .mq .q{ font-family:var(--body); font-weight:600; font-size:12.5px; line-height:1.35; }
+  .mq .q::before{ content:'“'; color:var(--green-bright); } .mq .q::after{ content:'”'; color:var(--green-bright); }
+  .mq .who{ font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--green-bright); margin-top:3px; }
+
+  /* falling thank-you notes */
+  .thanksfall{ position:absolute; inset:-40px 0 0; z-index:-1; pointer-events:none; overflow:hidden; }
+  .tnote{ position:absolute; top:-40px; font-family:var(--display); font-size:13px; white-space:nowrap;
+          padding:6px 11px; border-radius:9px; box-shadow:0 4px 14px rgba(0,0,0,.35); color:var(--ink); font-weight:600; opacity:0; }
+
+  /* people mesh */
+  .mesh svg{ width:100%; height:300px; overflow:visible; margin-top:6px; }
+  .mline{ stroke:rgba(245,242,234,.16); stroke-width:.8; opacity:0; }
+  .mline.spoke{ stroke:rgba(30,215,96,.35); stroke-width:1; }
+  .slide.active .mline{ animation:wfadeLine .6s ease both; }
+  @keyframes wfadeLine{ from{opacity:0;} to{opacity:1;} }
+  .mnode{ opacity:0; transform-box:fill-box; transform-origin:center; }
+  .slide.active .mnode{ animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both; }
+  .mtxt{ font-family:var(--body); font-weight:600; font-size:8px; fill:var(--cream); opacity:0; }
+  .slide.active .mtxt{ animation:wfade .4s ease both; }
+  .legend{ display:flex; gap:14px; justify-content:center; margin-top:4px; font-family:var(--mono);
+           font-size:10px; color:rgba(245,242,234,.65); }
+  .legend i{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .legend .dg{ background:var(--green-bright); } .legend .dl{ background:var(--lilac); }
+
+  /* rotating quotes */
+  .quote{ margin-top:22px; min-height:150px; padding:20px 20px 18px; border-radius:18px;
+          background:rgba(245,242,234,.08); border:1px solid rgba(245,242,234,.14); backdrop-filter:blur(10px);
+          transition:opacity .35s ease, transform .35s ease; }
+  .quote.out{ opacity:0; transform:translateY(8px); }
+  .quote .q{ font-family:var(--display); font-weight:700; font-size:20px; line-height:1.2; letter-spacing:-.01em; }
+  .quote .q::before{ content:'“'; color:var(--green-bright); }
+  .quote .q::after{ content:'”'; color:var(--green-bright); }
+  .quote .who{ font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+               color:var(--green-bright); margin-top:12px; }
+
   /* connection web */
   .webchart{ margin-top:16px; }
   .webchart svg{ width:100%; height:250px; overflow:visible; }
@@ -188,6 +297,8 @@
   .slide.active .wline:nth-of-type(3){ animation-delay:.75s; }
   .slide.active .wline:nth-of-type(4){ animation-delay:.9s; }
   .slide.active .wline:nth-of-type(5){ animation-delay:1.05s; }
+  .slide.active .wline:nth-of-type(6){ animation-delay:1.2s; }
+  .slide.active .wline:nth-of-type(7){ animation-delay:1.35s; }
   @keyframes wdraw{ to{ stroke-dashoffset:0; } }
 
   .wnode{ opacity:0; }
@@ -204,6 +315,12 @@
   .slide.active .wn3{ animation-delay:1.3s; }
   .slide.active .wn4{ animation-delay:1.45s; }
   .slide.active .wn5{ animation-delay:1.6s; }
+  .wn6{ fill:var(--green); }
+  .wn7{ fill:#C4A9F5; }
+  .slide.active .wn6{ animation-delay:1.75s; }
+  .slide.active .wn7{ animation-delay:1.9s; }
+  .slide.active .wn6t{ animation-delay:1.9s; }
+  .slide.active .wn7t{ animation-delay:2.05s; }
 
   .wjosh{ font-family:var(--mono); font-size:10px; font-weight:600; letter-spacing:.08em; fill:var(--ink); opacity:0; }
   .slide.active .wjosh{ animation:wfade .4s ease .35s both; }
@@ -336,146 +453,230 @@
     <div class="slide" data-dur="22000">
       <div class="eyebrow">Josh Adkins</div>
       <h1>Josh's year,<br><span class="grn">wrapped</span>.</h1>
-      <p class="sub">Four months at Deaconess. Eleven years of instinct behind it. Here's what the data says.</p>
+      <p class="sub">Eight months at Deaconess. A decade of healthcare behind it. Here's what the data says.</p>
     </div>
 
-    <div class="slide" data-dur="5500">
+    <div class="slide" data-dur="7000">
+      <div class="eyebrow">Where it started</div>
+      <h1 style="font-size:clamp(28px,8vw,40px)">A seat empty<br>for <span class="sunc">a while</span>.<br>Then Josh <span class="grn">joined the team</span>!</h1>
+      <p class="sub">The quality analyst role sat vacant for a while. Josh came back to Deaconess from Health Catalyst, where he was an analytics director.</p>
+      <div class="chips">
+        <div class="chip"><b>11+</b> yrs in healthcare</div>
+        <div class="chip"><b>3.5</b> yrs cloud migration</div>
+        <div class="chip">Started in <b>care management</b></div>
+      </div>
+    </div>
+
+    <div class="slide" data-dur="7500">
       <div class="eyebrow">Josh shipped a lot</div>
       <div class="bignum" id="n-total">0</div>
-      <span class="unit">objects delivered</span>
+      <span class="unit">work items closed · 683 story points</span>
+      <div class="mbars">
+        <svg viewBox="0 0 320 150">
+          <rect class="mb" x="6.75"   y="127.8" width="22" height="2.2"   rx="3" style="animation-delay:.30s"/>
+          <rect class="mb" x="42.25"  y="122.8" width="22" height="7.2"   rx="3" style="animation-delay:.38s"/>
+          <rect class="mb" x="77.75"  y="86.6"  width="22" height="43.4"  rx="3" style="animation-delay:.46s"/>
+          <rect class="mb" x="113.25" y="47.5"  width="22" height="82.5"  rx="3" style="animation-delay:.54s"/>
+          <rect class="mb" x="148.75" y="44.7"  width="22" height="85.3"  rx="3" style="animation-delay:.62s"/>
+          <rect class="mb peak" x="184.25" y="15" width="22" height="115" rx="3" style="animation-delay:.70s"/>
+          <rect class="mb" x="219.75" y="47.5"  width="22" height="82.5"  rx="3" style="animation-delay:.78s"/>
+          <rect class="mb" x="255.25" y="17.9"  width="22" height="112.1" rx="3" style="animation-delay:.86s"/>
+          <rect class="mb" x="290.75" y="35.3"  width="22" height="94.7"  rx="3" style="animation-delay:.94s"/>
+          <text class="mlab" x="195.25" y="9" style="fill:var(--sun)">159</text>
+          <text class="mlab" x="17.75"  y="145">APR</text>
+          <text class="mlab" x="53.25"  y="145">MAY</text>
+          <text class="mlab" x="88.75"  y="145">JUN</text>
+          <text class="mlab" x="124.25" y="145">JUL</text>
+          <text class="mlab" x="159.75" y="145">AUG</text>
+          <text class="mlab" x="195.25" y="145" style="fill:var(--sun)">SEP</text>
+          <text class="mlab" x="230.75" y="145">OCT</text>
+          <text class="mlab" x="266.25" y="145">NOV</text>
+          <text class="mlab" x="301.75" y="145">DEC</text>
+        </svg>
+      </div>
+      <p class="note">From 3 in April to 159 in September, and it never slowed down after that.</p>
+    </div>
+
+    <div class="slide" data-dur="6500">
+      <div class="eyebrow">Nothing waits</div>
+      <div class="bignum" id="n-med">0</div>
+      <span class="unit">median days to close</span>
       <div class="chips">
-        <div class="chip"><b>2</b> epics</div>
-        <div class="chip"><b>10</b> features</div>
-        <div class="chip"><b>66</b> user stories</div>
-        <div class="chip"><b>271</b> tasks</div>
+        <div class="chip"><b>185</b> closed same day</div>
+        <div class="chip"><b>434</b> closed within a week</div>
       </div>
+      <p class="sub">Half of everything Josh picks up is done inside a week.</p>
     </div>
 
-    <div class="slide" data-dur="6000">
-      <div class="eyebrow">Peak month</div>
-      <h1 style="font-size:clamp(28px,8vw,40px)">July went<br><span class="sunc">off</span>.</h1>
-      <div class="chartbox">
-        <svg viewBox="0 0 320 145">
-          <path class="cpath" d="M12,128 L110,106 L208,16 L306,42"/>
-          <circle class="cdot" cx="208" cy="16" r="6" fill="var(--sun)"/>
-          <text class="clab" x="2" y="142">MAY · 9</text>
-          <text class="clab" x="92" y="100">JUN · 40</text>
-          <text class="clab" x="176" y="8" style="fill:var(--sun)">JUL · 96</text>
-          <text class="clab" x="276" y="36">AUG · 74</text>
-        </svg>
-      </div>
-      <p class="note">96 tasks closed in a single month. Ten times the first month.</p>
-    </div>
-
-    <div class="slide" data-dur="6500">
-      <div class="eyebrow">Top service lines</div>
-      <h1 style="font-size:clamp(26px,7.5vw,36px)">System Ops was<br>the <span class="grn">#1</span>.</h1>
-      <div class="bars" id="bars">
-        <div class="barrow"><div class="lbl">Sys Ops</div><div class="track"><div class="fillbar" data-w="100"></div></div><div class="val">131</div></div>
-        <div class="barrow"><div class="lbl">Ad-Hoc</div><div class="track"><div class="fillbar" data-w="58"></div></div><div class="val">76</div></div>
-        <div class="barrow"><div class="lbl">Hosp Quality</div><div class="track"><div class="fillbar" data-w="46"></div></div><div class="val">60</div></div>
-        <div class="barrow"><div class="lbl">Readmissions</div><div class="track"><div class="fillbar" data-w="37"></div></div><div class="val">49</div></div>
-        <div class="barrow"><div class="lbl">Sepsis</div><div class="track"><div class="fillbar" data-w="13"></div></div><div class="val">17</div></div>
-      </div>
-    </div>
-
-    <div class="slide" data-dur="6500">
-      <div class="eyebrow">Josh got faster</div>
-      <div class="bignum" id="n-days">0</div>
-      <span class="unit">avg days to close</span>
-      <div class="chartbox">
-        <svg viewBox="0 0 320 130">
-          <path class="cpath" d="M8,124 L45,112 L82,10 L119,120 L156,88 L193,106 L230,92 L267,84 L304,122"/>
-          <circle class="cdot" cx="82" cy="10" r="5.5" fill="var(--coral)"/>
-          <circle class="cdot" cx="304" cy="122" r="5.5" fill="var(--green-bright)"/>
-          <text class="clab" x="34" y="4" style="fill:var(--coral)">19.88d</text>
-          <text class="clab" x="264" y="136" style="fill:var(--green-bright)">1.72d</text>
-        </svg>
-      </div>
-      <p class="note">Sprint 3 was chaos. By the end, work was closing in under two days.</p>
-    </div>
-
-    <div class="slide" data-dur="6500">
-      <div class="eyebrow">Josh built the foundation</div>
-      <div class="bignum" id="n-sams">0</div>
-      <span class="unit">analytical SAMs</span>
-      <div class="list">
-        <div class="item"><span class="rank">01</span> Quality – General</div>
-        <div class="item"><span class="rank">02</span> Quality – LeapFrog</div>
-        <div class="item"><span class="rank">03</span> Quality – New Patient Consults</div>
-        <div class="item"><span class="rank">04</span> Quality – Population Cohorts</div>
-        <div class="item"><span class="rank">05</span> Quality – RPM</div>
-      </div>
-    </div>
-
-    <div class="slide" data-dur="6000">
-      <div class="eyebrow">The biggest unlock</div>
-      <div class="bignum" id="n-cms">0</div>
-      <span class="unit">CMS datasets, newly connected</span>
-      <p class="sub">One of the first API-to-application integrations at Deaconess. HCAHPS, HVBP, readmissions, HAC. Federal quality data the org had never been able to touch, now piped straight in.</p>
-    </div>
-
-    <div class="slide" data-dur="6000">
-      <div class="eyebrow">And Josh taught it forward</div>
-      <h1 style="font-size:clamp(26px,7.5vw,36px)">He didn't just<br>build. He <span class="lil">scaled</span>.</h1>
-      <div class="list">
-        <div class="item"><span class="rank">↗</span> Built the team's Power BI training course</div>
-        <div class="item"><span class="rank">↗</span> Active in the mentorship program</div>
-        <div class="item"><span class="rank">↗</span> Advisor on the Databricks installation</div>
+    <div class="slide" data-dur="7000">
+      <div class="eyebrow">Everywhere at once</div>
+      <h1 style="font-size:clamp(26px,7.5vw,36px)"><span class="grn">12</span> service lines<br>count on Josh.</h1>
+      <div class="bars all" id="bars">
+        <div class="barrow"><div class="lbl">Sys Ops</div><div class="track"><div class="fillbar" data-w="100"></div></div><div class="val">310</div></div>
+        <div class="barrow"><div class="lbl">Readmissions</div><div class="track"><div class="fillbar" data-w="35.8"></div></div><div class="val">111</div></div>
+        <div class="barrow"><div class="lbl">Hosp Quality</div><div class="track"><div class="fillbar" data-w="34.2"></div></div><div class="val">106</div></div>
+        <div class="barrow"><div class="lbl">Sepsis</div><div class="track"><div class="fillbar" data-w="30.6"></div></div><div class="val">95</div></div>
+        <div class="barrow"><div class="lbl">Ad-Hoc</div><div class="track"><div class="fillbar" data-w="27.4"></div></div><div class="val">85</div></div>
+        <div class="barrow"><div class="lbl">DCTT</div><div class="track"><div class="fillbar" data-w="18.1"></div></div><div class="val">56</div></div>
+        <div class="barrow"><div class="lbl">Pt Experience</div><div class="track"><div class="fillbar" data-w="9.4"></div></div><div class="val">29</div></div>
+        <div class="barrow"><div class="lbl">CNO</div><div class="track"><div class="fillbar" data-w="5.2"></div></div><div class="val">16</div></div>
+        <div class="barrow"><div class="lbl">Post-Acute</div><div class="track"><div class="fillbar" data-w="5.2"></div></div><div class="val">16</div></div>
+        <div class="barrow"><div class="lbl">Access</div><div class="track"><div class="fillbar" data-w="4.8"></div></div><div class="val">15</div></div>
+        <div class="barrow"><div class="lbl">Board</div><div class="track"><div class="fillbar" data-w="2.3"></div></div><div class="val">7</div></div>
+        <div class="barrow"><div class="lbl">COE</div><div class="track"><div class="fillbar" data-w="1.5"></div></div><div class="val">1</div></div>
+        <div class="barrow"><div class="lbl">Governance</div><div class="track"><div class="fillbar" data-w="1.5"></div></div><div class="val">1</div></div>
       </div>
     </div>
 
     <div class="slide" data-dur="8500">
+      <div class="eyebrow">Handed the keys</div>
+      <h1 style="font-size:clamp(26px,7.5vw,36px)">When it's critical,<br>it lands on <span class="grn">Josh</span>.</h1>
+      <div class="list tight keys">
+        <div class="item"><span class="rank">01</span><div>Readmissions Dashboard</div></div>
+        <div class="item"><span class="rank">02</span><div>Sepsis Dashboard</div></div>
+        <div class="item"><span class="rank">03</span><div>System Operations Dashboard</div></div>
+        <div class="item"><span class="rank">04</span><div>CNO Dashboard</div></div>
+        <div class="item"><span class="rank">05</span><div>Quality Dashboard</div></div>
+      </div>
+      <div class="chips prod">
+        <div class="chip">App <b>AHRQ</b></div>
+        <div class="chip">App <b>Mortality</b></div>
+        <div class="chip"><b>DCTT</b></div>
+        <div class="chip"><b>RPM</b></div>
+        <div class="chip"><b>PSI-90</b></div>
+        <div class="chip">Readmissions <b>Explorer</b></div>
+        <div class="chip">Hospital <b>Follow-Up</b></div>
+        <div class="chip"><b>RCM</b> Dashboard</div>
+        <div class="chip">Inpatient <b>Consults</b></div>
+        <div class="chip">Board of <b>Directors</b></div>
+        <div class="chip">New Patient <b>Consults</b></div>
+      </div>
+    </div>
+
+    <div class="slide" data-dur="10000">
+      <div class="eyebrow">In the room</div>
+      <h1 style="font-size:clamp(24px,7vw,34px)">Leaders don't just<br>see it. They <span class="sunc">run on</span> it.</h1>
+      <div class="usergrid">
+        <div class="ucard"><div class="un">Dr. Porter</div><div class="up">App AHRQ · SLT quality deck</div></div>
+        <div class="ucard"><div class="un">Georganne</div><div class="up">App AHRQ · App Mortality · Quality Dashboard · System Ops</div></div>
+        <div class="ucard"><div class="un">Jake</div><div class="up">System Ops · SLT reporting</div></div>
+        <div class="ucard"><div class="un">Dr. Wohrley</div><div class="up">Readmissions Explorer · Hospital Follow-Up</div></div>
+        <div class="ucard"><div class="un">Courtney <span>CNO</span></div><div class="up">CNO Dashboard · Readmissions insights</div></div>
+        <div class="ucard"><div class="un">Rebecca <span>VP Revenue</span></div><div class="up">RCM Dashboard</div></div>
+        <div class="ucard"><div class="un">Shay</div><div class="up">DCTT</div></div>
+        <div class="ucard"><div class="un">Andrea</div><div class="up">RPM</div></div>
+        <div class="ucard"><div class="un">Mariah</div><div class="up">Sepsis Accelerator</div></div>
+        <div class="ucard"><div class="un">Tami</div><div class="up">Leapfrog Survey</div></div>
+        <div class="ucard"><div class="un">Jill</div><div class="up">HR data platform</div></div>
+        <div class="ucard"><div class="un">Logan</div><div class="up">New Patient Consults</div></div>
+      </div>
+    </div>
+
+    <div class="slide" data-dur="8500">
+      <div class="eyebrow">Beyond the ask</div>
+      <h1 style="font-size:clamp(26px,7.5vw,36px)">He doesn't just<br>answer the question.<br>He finds the <span class="lil">next one</span>.</h1>
+      <div class="list tight">
+        <div class="item"><span class="rank">01</span><div>Found a blind spot in how programs pick who gets help</div></div>
+        <div class="item"><span class="rank">02</span><div>Turned it into a 5-point improvement plan</div></div>
+        <div class="item"><span class="rank">03</span><div>Built the measurement and Epic tooling to prove it works</div></div>
+        <div class="item"><span class="rank">04</span><div>Created an engagement funnel no one had before</div></div>
+      </div>
+    </div>
+
+    <div class="slide" data-dur="8000">
+      <div class="eyebrow">Health Catalyst → Databricks</div>
+      <div class="bignum" style="font-size:clamp(72px,24vw,118px)">~<span id="n-tables">0</span></div>
+      <span class="unit">tables mapped to strategic domains</span>
+      <div class="list tight mig">
+        <div class="item"><span class="rank">→</span><div>3Cloud imports straight from Josh's domain map</div></div>
+        <div class="item"><span class="rank">→</span><div>Owns every remaining SAM in the move</div></div>
+        <div class="item"><span class="rank">→</span><div>Reconciling queries and SAMs so the numbers match</div></div>
+        <div class="item"><span class="rank">→</span><div>Designing where each SAM lands in the medallion layers</div></div>
+        <div class="item"><span class="rank">→</span><div>Spotted overlapping metrics across dashboards to merge into one SAM</div></div>
+        <div class="item"><span class="rank">→</span><div>Named a Databricks champion for the team</div></div>
+      </div>
+    </div>
+
+    <div class="slide" data-dur="9500">
+      <div class="eyebrow">Already leading</div>
+      <h1 style="font-size:clamp(24px,7vw,34px)">Not just on<br>the team. <span class="grn">Shaping</span> it.</h1>
+      <div class="list tight lead">
+        <div class="item"><span class="rank">★</span><div>Git &amp; pull-request workflow<small>Approved for all new work</small></div></div>
+        <div class="item"><span class="rank">★</span><div>Production-window redesign<small>Josh proposed it; the team voted yes</small></div></div>
+        <div class="item"><span class="rank">★</span><div>Readmissions "think tank"<small>Leadership wants it copied across the team</small></div></div>
+        <div class="item"><span class="rank">★</span><div>Governance practice lead<small>Runs the analytics stewards forum</small></div></div>
+        <div class="item"><span class="rank">★</span><div>Sole owner of analytics steward identification<small>Across the whole organization</small></div></div>
+      </div>
+      <div class="leadlbl">The analytics lead for</div>
+      <div class="chips prod lead">
+        <div class="chip"><b>Sepsis</b></div>
+        <div class="chip"><b>Readmissions</b></div>
+        <div class="chip"><b>Mortality</b></div>
+        <div class="chip"><b>RPM</b></div>
+        <div class="chip"><b>DCTT</b></div>
+        <div class="chip"><b>AHRQ / PSI</b></div>
+        <div class="chip"><b>System Ops</b></div>
+        <div class="chip"><b>Quality &amp; Board reporting</b></div>
+        <div class="chip"><b>Leapfrog</b></div>
+        <div class="chip"><b>HRRP</b></div>
+      </div>
+    </div>
+
+    <div class="slide" data-dur="8500">
+      <div class="eyebrow">And Josh taught it forward</div>
+      <h1 style="font-size:clamp(24px,7vw,34px)">He didn't just<br>build. He <span class="lil">scaled</span>.</h1>
+      <div class="list tight">
+        <div class="item"><span class="rank">↗</span><div><b class="grn">27+</b> hands-on training videos recorded</div></div>
+        <div class="item"><span class="rank">↗</span><div>Power BI training series <small>8 weeks and counting, plus a full library</small></div></div>
+        <div class="item"><span class="rank">↗</span><div>Accelerator trainings <small>Teaching users how to work the quality accelerators</small></div></div>
+        <div class="item"><span class="rank">↗</span><div>IDEA trainings <small>How metric definitions and targets are managed</small></div></div>
+        <div class="item"><span class="rank">↗</span><div>Monthly mentoring &amp; the team's first Git / Power BI lab</div></div>
+        <div class="item"><span class="rank">↗</span><div>Analytics Community <small>Replaced 300 copy-paste steps with one form</small></div></div>
+      </div>
+    </div>
+
+    <div class="slide" data-dur="9500">
+      <div class="thanksfall" id="thanksfall"></div>
+      <div class="wcloud" aria-hidden="true">
+        <span style="font-size:44px">THANK YOU</span><span style="font-size:20px">amazing</span><span style="font-size:30px">rockstar</span>
+        <span style="font-size:16px">appreciate you</span><span style="font-size:34px">PERFECTION</span><span style="font-size:18px">helpful</span>
+        <span style="font-size:26px">nailed it</span><span style="font-size:15px">grateful</span><span style="font-size:22px">fantastic</span>
+        <span style="font-size:38px">great job</span><span style="font-size:17px">awesome</span><span style="font-size:24px">the BEST</span>
+        <span style="font-size:15px">excellent</span><span style="font-size:28px">love it</span><span style="font-size:19px">blew em away</span>
+        <span style="font-size:16px">perfect</span><span style="font-size:32px">thank you!</span><span style="font-size:18px">way to go</span>
+        <span style="font-size:22px">works beautifully</span><span style="font-size:14px">so glad</span><span style="font-size:26px">amazing job</span>
+      </div>
+      <div class="eyebrow">People noticed</div>
+      <div class="bignum" id="n-thanks" style="font-size:clamp(72px,24vw,112px)">0</div>
+      <span class="unit">thank-yous from 22 people</span>
+      <div class="quote"><div class="q">you do an excellent job explaining things and breaking things down</div><div class="who">— Jake</div></div>
+      <div class="minis">
+        <div class="mq"><div class="q">I can’t say enough how much I appreciate all the work you have put into this.</div><div class="who">— Allison</div></div>
+        <div class="mq"><div class="q">Josh, Thank you for pulling this together for us.</div><div class="who">— Georganne</div></div>
+        <div class="mq"><div class="q">PERFECTION</div><div class="who">— Shay</div></div>
+      </div>
+      <p class="note" style="animation-delay:1.2s">48 of them in November and December alone.</p>
+    </div>
+
+    <div class="slide" data-dur="11000">
       <div class="eyebrow">Beyond the numbers</div>
-      <h1 style="font-size:clamp(28px,8vw,40px)">Josh helped a<br>lot of <span class="grn">people</span>.</h1>
-      <div class="webchart">
-        <svg viewBox="0 0 320 270">
-          <line class="wline" x1="160" y1="145" x2="160" y2="55" pathLength="1"/>
-          <line class="wline" x1="160" y1="145" x2="245.6" y2="117.2" pathLength="1"/>
-          <line class="wline" x1="160" y1="145" x2="212.9" y2="217.8" pathLength="1"/>
-          <line class="wline" x1="160" y1="145" x2="107.1" y2="217.8" pathLength="1"/>
-          <line class="wline" x1="160" y1="145" x2="74.4" y2="117.2" pathLength="1"/>
-
-          <circle class="wnode wcenter" cx="160" cy="145" r="25"/>
-          <text class="wjosh" x="160" y="149" text-anchor="middle">JOSH</text>
-
-          <circle class="wnode wn1" cx="160" cy="55" r="17"/>
-          <text class="wname wn1t" x="160" y="24" text-anchor="middle">Logan</text>
-          <text class="wsub wn1t" x="160" y="35" text-anchor="middle">Mentorship &amp; follow-ups</text>
-
-          <circle class="wnode wn2" cx="245.6" cy="117.2" r="17"/>
-          <text class="wname wn2t" x="245.6" y="86.2" text-anchor="middle">Ereca</text>
-          <text class="wsub wn2t" x="245.6" y="97.2" text-anchor="middle">OP-35 query</text>
-
-          <circle class="wnode wn3" cx="212.9" cy="217.8" r="17"/>
-          <text class="wname wn3t" x="212.9" y="243.8" text-anchor="middle">Lee</text>
-          <text class="wsub wn3t" x="212.9" y="253.8" text-anchor="middle">Databricks architecture</text>
-
-          <circle class="wnode wn4" cx="107.1" cy="217.8" r="17"/>
-          <text class="wname wn4t" x="107.1" y="243.8" text-anchor="middle">Mandy</text>
-          <text class="wsub wn4t" x="107.1" y="253.8" text-anchor="middle">ADO design</text>
-
-          <circle class="wnode wn5" cx="74.4" cy="117.2" r="17"/>
-          <text class="wname wn5t" x="74.4" y="86.2" text-anchor="middle">Dr. Wohrley</text>
-          <text class="wsub wn5t" x="74.4" y="97.2" text-anchor="middle">Accelerators</text>
-        </svg>
-      </div>
-      <p class="note">Five names, five different problems — same instinct to jump in.</p>
+      <h1 style="font-size:clamp(26px,7.5vw,36px)"><span class="grn" id="n-people">0</span> people.<br>One Josh.</h1>
+      <div class="mesh"><svg id="mesh" viewBox="0 0 320 300"></svg></div>
+      <div class="legend"><span><i class="dg"></i>Thanked Josh</span><span><i class="dl"></i>Josh built something for them</span></div>
     </div>
 
-    <div class="slide" data-dur="12000">
+    <div class="slide" data-dur="14000">
       <div class="eyebrow">That's the wrap</div>
-      <h1 style="font-size:clamp(26px,7vw,34px)">Four months in.<br>Best suited for<br><span class="grn">BID IV or Coordinator</span>.</h1>
+      <h1 style="font-size:clamp(24px,6.6vw,32px)">Eight months in.<br>Ready for<br><span class="grn">BID IV · Coordinator<br>· Team Lead</span>.</h1>
       <div class="statgrid">
-        <div class="stat"><div class="n">349</div><div class="l">Objects</div></div>
-        <div class="stat"><div class="n">8</div><div class="l">Service lines</div></div>
-        <div class="stat"><div class="n">5</div><div class="l">SAMs built</div></div>
-        <div class="stat"><div class="n">15</div><div class="l">CMS datasets</div></div>
-        <div class="stat"><div class="n">6.38</div><div class="l">Avg days</div></div>
-        <div class="stat"><div class="n">11+</div><div class="l">Years in healthcare</div></div>
+        <div class="stat"><div class="n">864</div><div class="l">Items closed</div></div>
+        <div class="stat"><div class="n">683</div><div class="l">Story points</div></div>
+        <div class="stat"><div class="n">12</div><div class="l">Service lines</div></div>
+        <div class="stat"><div class="n">65</div><div class="l">Thank-yous</div></div>
+        <div class="stat"><div class="n">~800</div><div class="l">Tables mapped</div></div>
+        <div class="stat"><div class="n">11+</div><div class="l">Yrs in healthcare</div></div>
       </div>
     </div>
-
   </div>
 
   <a class="pairing floatcta" id="pairing" href="https://www.youtube.com/watch?v=b7k0a5hYnSI&list=RDb7k0a5hYnSI&start_radio=1" target="_blank" rel="noopener noreferrer">🎧 Recommended pairing <span class="arrow">→</span></a>
@@ -579,12 +780,90 @@
   });
   const replayBtn=document.getElementById('replay');
 
+  /* ---- "People noticed": 65 thank-you notes rain down behind the quote ---- */
+  const THANKS_SLIDE=11, MESH_SLIDE=12;
+  const THANKERS=['Mandy','Bradley','Tami','Ereca','Lee','Shay','Jake','Georganne','Andrea','Keely','Allison',
+                  'Amanda','Lori','Terri','David','Jason','Jalal','Logan','Derrick','Michelle','Jessica','Lindsey'];
+  const NOTE_TXT=['THANK YOU ♥','thank you!','thanks Josh!','♥ thank you','great job!','amazing!!','appreciate you','nailed it','THANK YOU!'];
+  const NOTE_BG=['#1ED760','#FFD666','#9B7EDE','#4AC5FF','#FF6B4A','#F5F2EA'];
+  let fallAnims=[];
+  function stopFall(){ fallAnims.forEach(a=>a.cancel()); fallAnims=[]; document.getElementById('thanksfall').innerHTML=''; document.getElementById('confetti').innerHTML=''; }
+  function thanksFall(){
+    stopFall();
+    const box=document.getElementById('thanksfall'), H=box.offsetHeight+80;
+    for(let i=0;i<65;i++){
+      const n=document.createElement('div'); n.className='tnote';
+      n.textContent = i%3===0 ? '— '+THANKERS[i%THANKERS.length] : NOTE_TXT[i%NOTE_TXT.length];
+      n.style.left=(Math.random()*88)+'%';
+      n.style.background=NOTE_BG[i%NOTE_BG.length];
+      box.appendChild(n);
+      const rot=Math.random()*70-35, dur=2600+Math.random()*2400, delay=i*70+Math.random()*250;
+      const a=n.animate([
+        {transform:'translateY(0) rotate(0deg)',opacity:0},
+        {opacity:.9,offset:.06},
+        {opacity:.75,offset:.85},
+        {transform:`translateY(${H}px) rotate(${rot}deg)`,opacity:0}
+      ],{duration:dur,delay,easing:'cubic-bezier(.35,.2,.6,1)',fill:'both'});
+      if(paused) a.pause();
+      fallAnims.push(a);
+    }
+  }
+
+  /* ---- "Beyond the numbers": everyone who thanked Josh (g) or got something he built (l) ---- */
+  const RING1=[['Mandy','g'],['Dr. Porter','l'],['Georganne','g'],['Jake','g'],['Dr. Wohrley','l'],['Shay','g'],
+               ['Bradley','g'],['Courtney','l'],['Logan','g'],['Andrea','g'],['Lee','g'],['Andy','l']];
+  const RING2=[['Tami','g'],['Cindy','l'],['Ereca','g'],['Jill','l'],['Keely','g'],['Rebecca','l'],['Allison','g'],
+               ['Andrew','l'],['Amanda','g'],['Brandy','l'],['Lori','g'],['Julia','l'],['Terri','g'],['Caroline','l'],
+               ['David','g'],['Becky','l'],['Jason','g'],['Jennifer','l'],['Jalal','g'],['Mariah','l'],['Derrick','g'],
+               ['Sarah','l'],['Michelle','g'],['Jordan','l'],['Jessica','g'],['Lindsey','g']];
+  const PEOPLE=RING1.concat(RING2);
+  (function buildMesh(){
+    const svg=document.getElementById('mesh'), NS='http://www.w3.org/2000/svg';
+    const cx=160, cy=150;
+    const place=(arr,rx,ry,off)=>arr.map((p,k)=>{
+      const t=-Math.PI/2+off+k*2*Math.PI/arr.length;
+      return {name:p[0], type:p[1], x:cx+rx*Math.cos(t), y:cy+ry*Math.sin(t), c:Math.cos(t), s:Math.sin(t)};
+    });
+    const r1=place(RING1,80,66,0), r2=place(RING2,126,128,Math.PI/26);
+    const el=(tag,attrs)=>{ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; };
+    const line=(a,b,cls,d)=>{ const l=el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'mline '+cls}); l.style.animationDelay=d+'s'; svg.appendChild(l); };
+    const J={x:cx,y:cy};
+    // cross-links first so they sit underneath
+    r2.forEach((p,k)=>{ line(p,r2[(k+1)%r2.length],'',.9+k*.02); if(k%3===0) line(p,r2[(k+7)%r2.length],'',1.1+k*.02); });
+    r1.forEach((p,k)=>{
+      line(p,r1[(k+1)%r1.length],'',.7+k*.03);
+      const near=r2.map((q,j)=>[Math.hypot(q.x-p.x,q.y-p.y),j]).sort((a,b)=>a[0]-b[0]);
+      line(p,r2[near[0][1]],'',.8+k*.03); line(p,r2[near[1][1]],'',.85+k*.03); line(p,r2[near[2][1]],'',.9+k*.03);
+    });
+    r1.forEach((p,k)=>line(J,p,'spoke',.2+k*.04));
+    const node=(p,r,d)=>{
+      const n=el('circle',{cx:p.x,cy:p.y,r,class:'mnode',fill:p.type==='g'?'#1ED760':'#9B7EDE'});
+      if(p.type==='g') n.style.filter='drop-shadow(0 0 5px rgba(30,215,96,.6))';
+      n.style.animationDelay=d+'s'; svg.appendChild(n);
+    };
+    const label=(p,d,outward)=>{
+      let x=p.x, y=p.y+(outward?3:13), anchor='middle';
+      if(outward){
+        if(p.c>0.35){ x+=7; anchor='start'; } else if(p.c<-0.35){ x-=7; anchor='end'; }
+        else { y=p.y+(p.s<0?-8:14); }
+      }
+      const t=el('text',{x,y,'text-anchor':anchor,class:'mtxt'}); t.textContent=p.name;
+      t.style.animationDelay=d+'s'; svg.appendChild(t);
+    };
+    r1.forEach((p,k)=>{ node(p,6,.35+k*.05); label(p,.45+k*.05,false); });
+    r2.forEach((p,k)=>{ node(p,4.5,.7+k*.045); label(p,.8+k*.045,true); });
+    const core=el('circle',{cx,cy,r:19,class:'mnode wcenter'}); core.style.animationDelay='.1s'; svg.appendChild(core);
+    const jt=el('text',{x:cx,y:cy+4,'text-anchor':'middle',class:'wjosh'}); jt.textContent='JOSH'; svg.appendChild(jt);
+  })();
+  document.querySelectorAll('.ucard').forEach((c,k)=>c.style.animationDelay=(.25+k*.06)+'s');
+
   function onEnter(i){
-    if(i===1) count('n-total',349,1300);
-    if(i===3){ resetBars(); setTimeout(bars,200); }
-    if(i===4) count('n-days',6.38,1300,2);
-    if(i===5) count('n-sams',5,900);
-    if(i===6) count('n-cms',15,1100);
+    if(i===2) count('n-total',864,1400);
+    if(i===3) count('n-med',7,900);
+    if(i===4){ resetBars(); setTimeout(bars,200); }
+    if(i===8) count('n-tables',800,1300);
+    if(i===THANKS_SLIDE){ count('n-thanks',65,1600); setTimeout(thanksFall,150); setTimeout(confetti,250); } else stopFall();
+    if(i===MESH_SLIDE) count('n-people',PEOPLE.length,1600);
     if(i===slides.length-1) setTimeout(confetti,400);
     pairingBtn.classList.toggle('show', i===0 && !music.started);
     replayBtn.classList.toggle('show', i===slides.length-1);
@@ -623,6 +902,7 @@
   function toggle(){
     paused=!paused; pp.textContent=paused?'►':'❚❚'; segs[idx].classList.toggle('paused',paused);
     if(music.ready) paused ? music.yt.pauseVideo() : music.yt.playVideo();
+    fallAnims.forEach(a=>paused?a.pause():a.play());
   }
   pp.addEventListener('click',e=>{e.stopPropagation();toggle();});
 
