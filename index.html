@@ -256,11 +256,6 @@
   .mq .q::before{ content:'“'; color:var(--green-bright); } .mq .q::after{ content:'”'; color:var(--green-bright); }
   .mq .who{ font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--green-bright); margin-top:3px; }
 
-  /* falling thank-you notes */
-  .thanksfall{ position:absolute; inset:-40px 0 0; z-index:-1; pointer-events:none; overflow:hidden; }
-  .tnote{ position:absolute; top:-40px; font-family:var(--display); font-size:13px; white-space:nowrap;
-          padding:6px 11px; border-radius:9px; box-shadow:0 4px 14px rgba(0,0,0,.35); color:var(--ink); font-weight:600; opacity:0; }
-
   /* people mesh */
   .mesh svg{ width:100%; height:300px; overflow:visible; margin-top:6px; }
   .mline{ stroke:rgba(245,242,234,.16); stroke-width:.8; opacity:0; }
@@ -636,7 +631,6 @@
     </div>
 
     <div class="slide" data-dur="9500">
-      <div class="thanksfall" id="thanksfall"></div>
       <div class="wcloud" aria-hidden="true">
         <span style="font-size:44px">THANK YOU</span><span style="font-size:20px">amazing</span><span style="font-size:30px">rockstar</span>
         <span style="font-size:16px">appreciate you</span><span style="font-size:34px">PERFECTION</span><span style="font-size:18px">helpful</span>
@@ -780,34 +774,7 @@
   });
   const replayBtn=document.getElementById('replay');
 
-  /* ---- "People noticed": 65 thank-you notes rain down behind the quote ---- */
   const THANKS_SLIDE=11, MESH_SLIDE=12;
-  const THANKERS=['Mandy','Bradley','Tami','Ereca','Lee','Shay','Jake','Georganne','Andrea','Keely','Allison',
-                  'Amanda','Lori','Terri','David','Jason','Jalal','Logan','Derrick','Michelle','Jessica','Lindsey'];
-  const NOTE_TXT=['THANK YOU ♥','thank you!','thanks Josh!','♥ thank you','great job!','amazing!!','appreciate you','nailed it','THANK YOU!'];
-  const NOTE_BG=['#1ED760','#FFD666','#9B7EDE','#4AC5FF','#FF6B4A','#F5F2EA'];
-  let fallAnims=[];
-  function stopFall(){ fallAnims.forEach(a=>a.cancel()); fallAnims=[]; document.getElementById('thanksfall').innerHTML=''; document.getElementById('confetti').innerHTML=''; }
-  function thanksFall(){
-    stopFall();
-    const box=document.getElementById('thanksfall'), H=box.offsetHeight+80;
-    for(let i=0;i<65;i++){
-      const n=document.createElement('div'); n.className='tnote';
-      n.textContent = i%3===0 ? '— '+THANKERS[i%THANKERS.length] : NOTE_TXT[i%NOTE_TXT.length];
-      n.style.left=(Math.random()*88)+'%';
-      n.style.background=NOTE_BG[i%NOTE_BG.length];
-      box.appendChild(n);
-      const rot=Math.random()*70-35, dur=2600+Math.random()*2400, delay=i*70+Math.random()*250;
-      const a=n.animate([
-        {transform:'translateY(0) rotate(0deg)',opacity:0},
-        {opacity:.9,offset:.06},
-        {opacity:.75,offset:.85},
-        {transform:`translateY(${H}px) rotate(${rot}deg)`,opacity:0}
-      ],{duration:dur,delay,easing:'cubic-bezier(.35,.2,.6,1)',fill:'both'});
-      if(paused) a.pause();
-      fallAnims.push(a);
-    }
-  }
 
   /* ---- "Beyond the numbers": everyone who thanked Josh (g) or got something he built (l) ---- */
   const RING1=[['Mandy','g'],['Dr. Porter','l'],['Georganne','g'],['Jake','g'],['Dr. Wohrley','l'],['Shay','g'],
@@ -862,7 +829,7 @@
     if(i===3) count('n-med',7,900);
     if(i===4){ resetBars(); setTimeout(bars,200); }
     if(i===8) count('n-tables',800,1300);
-    if(i===THANKS_SLIDE){ count('n-thanks',65,1600); setTimeout(thanksFall,150); setTimeout(confetti,250); } else stopFall();
+    if(i===THANKS_SLIDE){ count('n-thanks',65,1600); setTimeout(confetti,250); } else document.getElementById('confetti').innerHTML='';
     if(i===MESH_SLIDE) count('n-people',PEOPLE.length,1600);
     if(i===slides.length-1) setTimeout(confetti,400);
     pairingBtn.classList.toggle('show', i===0 && !music.started);
@@ -902,7 +869,6 @@
   function toggle(){
     paused=!paused; pp.textContent=paused?'►':'❚❚'; segs[idx].classList.toggle('paused',paused);
     if(music.ready) paused ? music.yt.pauseVideo() : music.yt.playVideo();
-    fallAnims.forEach(a=>paused?a.pause():a.play());
   }
   pp.addEventListener('click',e=>{e.stopPropagation();toggle();});
 
